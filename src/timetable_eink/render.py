@@ -64,6 +64,10 @@ def _find_font_file(candidates: tuple[str, ...]) -> str | None:
     return None
 
 
+class FontUnavailableError(RuntimeError):
+    """Fonts could not be loaded; the message explains how to fix it."""
+
+
 def _load_font(candidates: tuple[str, ...], size: int) -> ImageFont.FreeTypeFont:
     path = _find_font_file(candidates)
     if path is None:
@@ -73,7 +77,21 @@ def _load_font(candidates: tuple[str, ...], size: int) -> ImageFont.FreeTypeFont
             ", ".join(candidates),
         )
         return ImageFont.load_default()
-    return ImageFont.truetype(path, size)
+
+    try:
+        return ImageFont.truetype(path, size)
+    except ImportError as exc:
+        # The font file exists but Pillow cannot render it: piwheels' Pillow links
+        # against system freetype rather than bundling it. Failing here is better
+        # than falling back to load_default(), whose bitmap font is far too small to
+        # read on this panel — a silent fallback would look like a broken display.
+        raise FontUnavailableError(
+            f"Found {path} but Pillow cannot render TrueType fonts ({exc}).\n"
+            "  On the Pi: sudo apt install -y python3-pil\n"
+            "             (installed for its dependencies — freetype, openjp2,\n"
+            "              tiff, jpeg, webp, lcms2 — which piwheels' Pillow needs\n"
+            "              but does not bundle)"
+        ) from exc
 
 
 class Fonts:

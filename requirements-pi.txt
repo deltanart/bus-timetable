@@ -1,8 +1,31 @@
 # Raspberry Pi only. Install alongside requirements.txt on the device.
 #
-# gpiozero needs a pin-factory backend. On Raspberry Pi OS Bookworm and newer that
-# is lgpio, which is best installed from apt rather than pip:
-#     sudo apt install python3-lgpio fonts-dejavu-core fonts-dejavu-extra
+# APT PACKAGES ARE REQUIRED FIRST — pip alone is not enough on a Pi:
+#
+#     sudo apt install -y python3-pil python3-lgpio \
+#                         fonts-dejavu-core fonts-dejavu-extra
+#
+#   python3-pil       Not imported at runtime; installed for its dependencies.
+#                     Pillow on a Pi comes from piwheels, whose wheels link against
+#                     system image/font libraries rather than bundling them the way
+#                     PyPI's manylinux wheels do. So `pip install Pillow` succeeds
+#                     and then dies at import with, in the order you meet them:
+#                       ImportError: libopenjp2.so.7: cannot open shared object file
+#                       ImportError: libfreetype.so.6: cannot open shared object file
+#                     Installing Debian's own Pillow drags in the whole closure
+#                     (freetype, openjp2, tiff, jpeg, webp, lcms2) in one step
+#                     instead of discovering each one on the next crash.
+#
+#                     To be explicit instead:
+#                       libfreetype6 libopenjp2-7 libtiff6 libjpeg62-turbo
+#                       liblcms2-2 libwebp7 libwebpdemux2 libwebpmux3 zlib1g
+#                     (libtiff5 on Bullseye and older.)
+#
+#   python3-lgpio     gpiozero needs a pin-factory backend; lgpio is the one used
+#                     from Bookworm onward, and apt is the reliable source for it.
+#
+#   fonts-dejavu-*    -core is required for readable text; -extra adds the Condensed
+#                     face, which buys ~10% horizontally in the destination column.
 -r requirements.txt
 spidev>=3.6
 gpiozero>=2.0

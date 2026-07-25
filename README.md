@@ -106,7 +106,14 @@ struck through and marked `X`.
 ## Running on the Pi
 
 ```bash
-sudo apt install python3-lgpio fonts-dejavu-core fonts-dejavu-extra
+# python3-pil is not used at runtime — it is installed for its dependencies. Pillow
+# on a Pi comes from piwheels, which links against the system image and font
+# libraries instead of bundling them the way PyPI's manylinux wheels do. Without
+# them `pip install Pillow` succeeds and the import fails at runtime with
+# "ImportError: libfreetype.so.6: cannot open shared object file" or similar.
+# Installing Debian's own Pillow pulls in the whole closure in one go.
+sudo apt install -y python3-pil python3-lgpio \
+                    fonts-dejavu-core fonts-dejavu-extra
 sudo raspi-config          # Interface Options → SPI → enable   (or: dtparam=spi=on)
 
 sudo install -d /opt/timetable-eink
@@ -115,9 +122,26 @@ cd /opt/timetable-eink
 python3 -m venv .venv && .venv/bin/pip install -r requirements-pi.txt
 
 sudo cp .env.example /etc/timetable-eink.env && sudo nano /etc/timetable-eink.env
-sudo cp systemd/timetable-eink.service /etc/systemd/system/
+
+# Install the unit, substituting the real login account. Raspberry Pi OS has not
+# shipped a default "pi" user since Bookworm, and a wrong name here fails at spawn
+# with status=217/USER before the application gets to run.
+U=$(getent passwd 1000 | cut -d: -f1); G=$(id -gn "$U")
+sed -e "s/^User=.*/User=$U/" -e "s/^Group=.*/Group=$G/" systemd/timetable-eink.service \
+    | sudo tee /etc/systemd/system/timetable-eink.service > /dev/null
+sudo chown -R "$U:$G" /opt/timetable-eink
+
+sudo systemctl daemon-reload
 sudo systemctl enable --now timetable-eink
 journalctl -u timetable-eink -f
+```
+
+If it fails with `status=216/GROUP`, the `spi` or `gpio` group does not exist on your
+image (`getent group spi gpio` to check). Either create them or drop the line:
+
+```bash
+sudo sed -i '/^SupplementaryGroups=/d' /etc/systemd/system/timetable-eink.service
+sudo systemctl daemon-reload && sudo systemctl restart timetable-eink
 ```
 
 Optional cron watchdog, for a process that is alive but wedged (systemd only restarts

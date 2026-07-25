@@ -20,8 +20,56 @@ VALID_PRODUCTS = (
 )
 
 
+KNOWN_VARS = (
+    "BVG_STATIONS",
+    "BVG_STATION_LABELS",
+    "BVG_PRODUCTS",
+    "BVG_API_BASE",
+    "BVG_USER_AGENT",
+    "FETCH_INTERVAL",
+    "CYCLE_INTERVAL",
+    "MAX_REQ_PER_MIN",
+    "DEPARTURE_ROWS",
+    "DEPARTURE_DURATION",
+    "DEPARTURE_RESULTS",
+    "MIN_DEPARTURE_MIN",
+    "DELAY_MARKER_MIN",
+    "FULL_REFRESH_EVERY",
+    "QUIET_HOURS",
+    "EPD_DRIVER",
+    "PNG_OUT",
+    "HEARTBEAT_FILE",
+    "LOG_LEVEL",
+)
+
+
 class ConfigError(Exception):
     """Raised for any unusable configuration; the message is shown to the operator."""
+
+
+def _reject_inline_comments() -> None:
+    """Catch the systemd EnvironmentFile trailing-comment trap.
+
+    systemd only strips whole-line comments, so `FETCH_INTERVAL=60  # seconds` yields
+    the literal string "60  # seconds". Diagnosed up front and all at once, because
+    otherwise each bad line surfaces as a separate confusing error one restart apart.
+    """
+    offenders = [
+        name
+        for name in KNOWN_VARS
+        if "#" in os.environ.get(name, "") and not name.endswith(("PNG_OUT", "FILE"))
+    ]
+    if not offenders:
+        return
+    listing = "\n".join(f"    {name}={os.environ[name]}" for name in offenders)
+    raise ConfigError(
+        "These settings contain a '#', which usually means a trailing comment was "
+        "written on the same line as the value:\n"
+        f"{listing}\n\n"
+        "systemd's EnvironmentFile= only strips whole-line comments, so everything "
+        "after the '=' is kept verbatim. Move each comment onto its own line, or:\n"
+        "    sudo sed -i -E '/^[A-Za-z_]+=/ s/[[:space:]]+#.*$//' /etc/timetable-eink.env"
+    )
 
 
 def _int(name: str, default: int, *, minimum: int | None = None) -> int:
@@ -104,6 +152,8 @@ class Config:
 def load_config(env: dict[str, str] | None = None) -> Config:
     if env is not None:
         os.environ.update(env)
+
+    _reject_inline_comments()
 
     stations = _csv("BVG_STATIONS")
     if not stations:

@@ -6,9 +6,17 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+
+# Raspberry Pi OS has not created a default "pi" account since Bookworm — the login
+# user is whatever was chosen during first-boot setup. Leaving a wrong name here
+# fails at spawn with status=217/USER, before any of the application runs. The
+# install step in the README substitutes the real account; do not hardcode a name.
 User=pi
 Group=pi
-# Needed for /dev/spidev* and the GPIO character device.
+
+# Needed for /dev/spidev* and the GPIO character device. If either group is absent
+# on your image, systemd fails with status=216/GROUP — delete this line, or create
+# the groups. Running as root makes it unnecessary.
 SupplementaryGroups=spi gpio
 
 WorkingDirectory=/opt/timetable-eink
