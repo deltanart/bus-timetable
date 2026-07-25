@@ -144,6 +144,42 @@ class WaveshareDisplay(DisplayBackend):
             log.exception("failed to cleanly shut down the panel")
 
 
+def _preflight() -> list[str]:
+    """Check the two prerequisites whose absence produces unhelpful errors.
+
+    Without this the failure surfaces as `OSError: [Errno 22] Invalid argument` from
+    deep inside gpiozero's experimental NativeFactory — which says nothing about the
+    actual cause. Both checks are cheap and name the exact fix.
+    """
+    problems: list[str] = []
+
+    if not any(Path(p).exists() for p in ("/dev/spidev0.0", "/dev/spidev0.1")):
+        problems.append(
+            "SPI is not enabled: no /dev/spidev0.* device.\n"
+            "      Fix: add 'dtparam=spi=on' to /boot/firmware/config.txt (or use\n"
+            "           raspi-config -> Interface Options -> SPI), then reboot."
+        )
+
+    try:
+        import lgpio  # noqa: F401
+    except ImportError:
+        # The usual cause is a venv that cannot see apt's python3-lgpio, since that
+        # installs to /usr/lib/python3/dist-packages. gpiozero then silently falls
+        # back through every pin factory to NativeFactory, which cannot drive this
+        # panel. Check the interpreter actually in use, not the system one.
+        problems.append(
+            f"The 'lgpio' module is not importable by {sys.executable}.\n"
+            "      gpiozero needs it as a pin factory and will otherwise fall back to\n"
+            "      the experimental NativeFactory, which fails with Errno 22.\n"
+            "      Fix: either install it into this environment\n"
+            "               .venv/bin/pip install lgpio\n"
+            "           or rebuild the venv so it can see apt's python3-lgpio\n"
+            "               python3 -m venv --system-site-packages .venv"
+        )
+
+    return problems
+
+
 def _import_driver():
     """Import the vendored driver, adding `vendor/` to the path if needed."""
     vendor_dir = Path(__file__).resolve().parents[2] / "vendor"
@@ -156,11 +192,11 @@ def _import_driver():
         # Not just ImportError: epdconfig picks a platform implementation at import
         # time from /proc/cpuinfo and raises RuntimeError when it guesses wrong,
         # which is exactly what happens on a development machine.
+        detail = "\n".join(f"  - {p}" for p in _preflight())
         raise DisplayUnavailableError(
             f"Could not initialise the waveshare_epd driver ({type(exc).__name__}: {exc}).\n"
-            f"  Driver location : {vendor_dir / 'waveshare_epd'}\n"
-            "  On the Pi       : enable SPI (dtparam=spi=on in /boot/firmware/config.txt,\n"
-            "                    then reboot) and install python3-lgpio, spidev, gpiozero.\n"
+            + (f"\nLikely cause:\n{detail}\n" if detail else "")
+            + f"\n  Driver location : {vendor_dir / 'waveshare_epd'}\n"
             "  Off the Pi      : set EPD_DRIVER=png to render to a file instead."
         ) from exc
 

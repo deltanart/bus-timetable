@@ -119,7 +119,13 @@ sudo raspi-config          # Interface Options → SPI → enable   (or: dtparam
 sudo install -d /opt/timetable-eink
 sudo cp -r . /opt/timetable-eink
 cd /opt/timetable-eink
-python3 -m venv .venv && .venv/bin/pip install -r requirements-pi.txt
+
+# --system-site-packages is required, not a preference. apt installs python3-lgpio
+# and python3-pil into /usr/lib/python3/dist-packages, which a plain venv cannot
+# see. Without it gpiozero finds no pin factory, silently falls back to the
+# experimental NativeFactory, and the driver dies with "OSError: [Errno 22]".
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install -r requirements-pi.txt
 
 sudo cp .env.example /etc/timetable-eink.env && sudo nano /etc/timetable-eink.env
 

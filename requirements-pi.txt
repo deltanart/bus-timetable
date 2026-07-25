@@ -1,5 +1,10 @@
 # Raspberry Pi only. Install alongside requirements.txt on the device.
 #
+# CREATE THE VENV WITH --system-site-packages, or the apt packages below stay
+# invisible to it (they install to /usr/lib/python3/dist-packages):
+#
+#     python3 -m venv --system-site-packages .venv
+#
 # APT PACKAGES ARE REQUIRED FIRST — pip alone is not enough on a Pi:
 #
 #     sudo apt install -y python3-pil python3-lgpio \
@@ -23,6 +28,12 @@
 #
 #   python3-lgpio     gpiozero needs a pin-factory backend; lgpio is the one used
 #                     from Bookworm onward, and apt is the reliable source for it.
+#                     If the venv cannot import it, gpiozero does not fail loudly —
+#                     it warns and falls back through rpigpio and pigpio to the
+#                     experimental NativeFactory, which then dies inside the driver
+#                     with "OSError: [Errno 22] Invalid argument". `pip install
+#                     lgpio` into the venv works too if you cannot use
+#                     --system-site-packages.
 #
 #   fonts-dejavu-*    -core is required for readable text; -extra adds the Condensed
 #                     face, which buys ~10% horizontally in the destination column.
