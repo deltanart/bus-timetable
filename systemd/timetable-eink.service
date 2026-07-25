@@ -1,0 +1,32 @@
+[Unit]
+Description=BVG departure board on a Waveshare 2.9" e-paper panel
+Documentation=https://v6.bvg.transport.rest/api.html
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+# Needed for /dev/spidev* and the GPIO character device.
+SupplementaryGroups=spi gpio
+
+WorkingDirectory=/opt/timetable-eink
+EnvironmentFile=/etc/timetable-eink.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/timetable-eink/.venv/bin/python /opt/timetable-eink/run.py
+
+Restart=always
+RestartSec=10
+
+# The shutdown path clears the panel and puts it into deep sleep, which takes a
+# couple of seconds of hardware wait. Killing it early can leave the panel holding
+# charge, so give it room.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+# Core runtime — enough to run the PNG dev backend on any machine.
+requests>=2.31
+Pillow>=10.0

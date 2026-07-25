@@ -1,0 +1,780 @@
+{
+	"departures": [
+		{
+			"tripId": "1|48328|4|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T11:50:00+02:00",
+			"plannedWhen": "2026-07-25T11:53:00+02:00",
+			"delay": -180,
+			"platform": "Pos. 4",
+			"plannedPlatform": "Pos. 4",
+			"prognosisType": "prognosed",
+			"direction": "U Hallesches Tor",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m41",
+				"fahrtNr": "133537",
+				"name": "M41",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900012103",
+				"name": "U Hallesches Tor (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900012103",
+					"latitude": 52.497777,
+					"longitude": 13.391761
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900012103"
+				}
+			},
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.489938,
+				"longitude": 13.420104
+			}
+		},
+		{
+			"tripId": "1|48504|10|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T11:53:00+02:00",
+			"plannedWhen": "2026-07-25T11:52:00+02:00",
+			"delay": 60,
+			"platform": "Pos. 5",
+			"plannedPlatform": "Pos. 5",
+			"prognosisType": "prognosed",
+			"direction": "Sonnenallee/Baumschulenstr.",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m41",
+				"fahrtNr": "132675",
+				"name": "M41",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900191701",
+				"name": "Sonnenallee/Baumschulenstr. (Berlin) [Endstelle]",
+				"location": {
+					"type": "location",
+					"id": "900191701",
+					"latitude": 52.461191,
+					"longitude": 13.47972
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900191701"
+				}
+			},
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.487987,
+				"longitude": 13.424643
+			}
+		},
+		{
+			"tripId": "1|46599|1|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T11:53:00+02:00",
+			"plannedWhen": "2026-07-25T11:53:00+02:00",
+			"delay": 0,
+			"platform": "Pos. 6",
+			"plannedPlatform": "Pos. 6",
+			"prognosisType": "prognosed",
+			"direction": "U Mendelssohn-Bartholdy-Park",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m29",
+				"fahrtNr": "129866",
+				"name": "M29",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900005252",
+				"name": "U Mendelssohn-Bartholdy-Park (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900005252",
+					"latitude": 52.503188,
+					"longitude": 13.374681
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900005252"
+				}
+			}
+		},
+		{
+			"tripId": "1|46506|2|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T11:59:00+02:00",
+			"plannedWhen": "2026-07-25T11:58:00+02:00",
+			"delay": 60,
+			"platform": "Pos. 4",
+			"plannedPlatform": "Pos. 4",
+			"prognosisType": "prognosed",
+			"direction": "U Hermannplatz",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m29",
+				"fahrtNr": "130105",
+				"name": "M29",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900078104",
+				"name": "U Hermannplatz/Urbanstr. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078104",
+					"latitude": 52.488032,
+					"longitude": 13.424581
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078104"
+				}
+			},
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.497453,
+				"longitude": 13.431655
+			}
+		},
+		{
+			"tripId": "1|48363|6|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T12:00:00+02:00",
+			"plannedWhen": "2026-07-25T11:58:00+02:00",
+			"delay": 120,
+			"platform": "Pos. 4",
+			"plannedPlatform": "Pos. 4",
+			"prognosisType": "prognosed",
+			"direction": "S+U Hauptbahnhof",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m41",
+				"fahrtNr": "133415",
+				"name": "M41",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900003201",
+				"name": "S+U Berlin Hauptbahnhof",
+				"location": {
+					"type": "location",
+					"id": "900003201",
+					"latitude": 52.525607,
+					"longitude": 13.369072
+				},
+				"products": {
+					"suburban": true,
+					"subway": true,
+					"tram": true,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900003201"
+				}
+			},
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.475663,
+				"longitude": 13.452501
+			}
+		},
+		{
+			"tripId": "1|36410|8|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T12:01:00+02:00",
+			"plannedWhen": "2026-07-25T11:57:00+02:00",
+			"delay": 240,
+			"platform": "Pos. 6",
+			"plannedPlatform": "Pos. 6",
+			"prognosisType": "prognosed",
+			"direction": "Marzahn, Helene-Weigel-Platz",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-194",
+				"fahrtNr": "112081",
+				"name": "194",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900171516",
+				"name": "Helene-Weigel-Platz (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900171516",
+					"latitude": 52.525922,
+					"longitude": 13.543094
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": true,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900171516"
+				}
+			}
+		},
+		{
+			"tripId": "1|46601|0|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T12:02:00+02:00",
+			"plannedWhen": "2026-07-25T12:02:00+02:00",
+			"delay": 0,
+			"platform": "Pos. 6",
+			"plannedPlatform": "Pos. 6",
+			"prognosisType": "prognosed",
+			"direction": "U Mendelssohn-Bartholdy-Park",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m29",
+				"fahrtNr": "129854",
+				"name": "M29",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900005252",
+				"name": "U Mendelssohn-Bartholdy-Park (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900005252",
+					"latitude": 52.503188,
+					"longitude": 13.374681
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900005252"
+				}
+			}
+		},
+		{
+			"tripId": "1|48504|11|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T12:07:00+02:00",
+			"plannedWhen": "2026-07-25T12:02:00+02:00",
+			"delay": 300,
+			"platform": "Pos. 5",
+			"plannedPlatform": "Pos. 5",
+			"prognosisType": "prognosed",
+			"direction": "Sonnenallee/Baumschulenstr.",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m41",
+				"fahrtNr": "132676",
+				"name": "M41",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900191701",
+				"name": "Sonnenallee/Baumschulenstr. (Berlin) [Endstelle]",
+				"location": {
+					"type": "location",
+					"id": "900191701",
+					"latitude": 52.461191,
+					"longitude": 13.47972
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900191701"
+				}
+			},
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.508833,
+				"longitude": 13.372137
+			}
+		},
+		{
+			"tripId": "1|36410|6|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T12:10:00+02:00",
+			"plannedWhen": "2026-07-25T11:17:00+02:00",
+			"delay": 3180,
+			"platform": "Pos. 6",
+			"plannedPlatform": "Pos. 6",
+			"prognosisType": "prognosed",
+			"direction": "Marzahn, Helene-Weigel-Platz",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-194",
+				"fahrtNr": "112079",
+				"name": "194",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900171516",
+				"name": "Helene-Weigel-Platz (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900171516",
+					"latitude": 52.525922,
+					"longitude": 13.543094
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": true,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900171516"
+				}
+			}
+		},
+		{
+			"tripId": "1|48473|1|86|25072026",
+			"stop": {
+				"type": "stop",
+				"id": "900078105",
+				"name": "U Hermannplatz/Sonnenallee (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900078105",
+					"latitude": 52.487556,
+					"longitude": 13.426477
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900078105"
+				}
+			},
+			"when": "2026-07-25T12:12:00+02:00",
+			"plannedWhen": "2026-07-25T11:57:00+02:00",
+			"delay": 900,
+			"platform": "Pos. 5",
+			"plannedPlatform": "Pos. 5",
+			"prognosisType": "prognosed",
+			"direction": "Sonnenallee/Baumschulenstr.",
+			"provenance": null,
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-m41",
+				"fahrtNr": "132805",
+				"name": "M41",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [],
+			"origin": null,
+			"destination": {
+				"type": "stop",
+				"id": "900191701",
+				"name": "Sonnenallee/Baumschulenstr. (Berlin) [Endstelle]",
+				"location": {
+					"type": "location",
+					"id": "900191701",
+					"latitude": 52.461191,
+					"longitude": 13.47972
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900191701"
+				}
+			}
+		}
+	],
+	"realtimeDataUpdatedAt": 1784973037
+}

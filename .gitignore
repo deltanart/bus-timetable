@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets/overrides — .env.example is the tracked template.
+.env
+
+# Dev-backend output
+out.png
+preview.png
+*.heartbeat

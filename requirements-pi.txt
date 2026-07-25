@@ -1,0 +1,8 @@
+# Raspberry Pi only. Install alongside requirements.txt on the device.
+#
+# gpiozero needs a pin-factory backend. On Raspberry Pi OS Bookworm and newer that
+# is lgpio, which is best installed from apt rather than pip:
+#     sudo apt install python3-lgpio fonts-dejavu-core fonts-dejavu-extra
+-r requirements.txt
+spidev>=3.6
+gpiozero>=2.0
